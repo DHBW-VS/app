@@ -87,6 +87,14 @@
             },
             "ci": {
               "progress": false
+            },
+            "e2e": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.e2e.ts"
+                }
+              ]
             }
           }
         },
@@ -101,7 +109,10 @@
             "production": {
               "buildTarget": "app:build:production"
             },
-            "ci": {}
+            "ci": {},
+            "e2e": {
+              "buildTarget": "app:build:e2e"
+            }
           }
         },
         "extract-i18n": {
@@ -138,7 +149,7 @@
         "e2e": {
           "builder": "@cypress/schematic:cypress",
           "options": {
-            "devServerTarget": "app:serve",
+            "devServerTarget": "app:serve:e2e",
             "watch": true,
             "headless": false
           },
@@ -179,7 +190,7 @@
         "cypress-run": {
           "builder": "@cypress/schematic:cypress",
           "options": {
-            "devServerTarget": "app:serve"
+            "devServerTarget": "app:serve:e2e"
           },
           "configurations": {
             "production": {

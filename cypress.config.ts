@@ -8,7 +8,7 @@ export default defineConfig({
   viewportWidth: 411,
   video: false,
   env: {
-    apiBaseUrl: 'https://app-api.dhbw-vs.de/v1',
+    apiBaseUrl: 'http://app-api.dhbw-vs.local/v1',
   },
   e2e: {
     // We've imported your old cypress plugins here.
