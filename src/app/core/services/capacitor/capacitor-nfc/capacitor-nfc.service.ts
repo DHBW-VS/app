@@ -78,9 +78,9 @@ export class CapacitorNfcService {
     }
   }
 
-  public async isSupported(): Promise<boolean> {
-    const { isSupported } = await Nfc.isSupported();
-    return isSupported;
+  public async isAvailable(): Promise<boolean> {
+    const { nfc } = await Nfc.isAvailable();
+    return nfc;
   }
 
   public async isEnabled(): Promise<boolean> {
