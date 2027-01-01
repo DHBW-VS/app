@@ -1,22 +1,13 @@
 {
 	"appId": "de.dhbw.vs.standortapp",
 	"appName": "DHBW VS",
-	"bundledWebRuntime": false,
 	"webDir": "www",
 	"npmClient": "npm",
 	"server": {
 		"androidScheme": "http",
 		"iosScheme": "ionic"
 	},
-	"cordova": {
-		"preferences": {
-			"android-minSdkVersion": "24"
-		}
-	},
 	"plugins": {
-		"EdgeToEdge": {
-			"backgroundColor": "#e2001a"
-		},
 		"LiveUpdate": {
 			"appId": "70922e93-0944-48cc-a560-61135ab291ad",
 			"autoBlockRolledBackBundles": true,
