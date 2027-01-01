@@ -42,5 +42,9 @@
 	{
 		"pkg": "@capawesome/capacitor-live-update",
 		"classpath": "io.capawesome.capacitorjs.plugins.liveupdate.LiveUpdatePlugin"
+	},
+	{
+		"pkg": "@capacitor/android",
+		"classpath": "com.getcapacitor.cordova.CordovaPlugin"
 	}
 ]

@@ -65,6 +65,7 @@ export class CanteenCardBalanceModalComponent {
       .pipe(
         takeUntil(this.cancel$),
         takeUntil(this.nfcService.sessionCanceled$),
+        takeUntil(this.nfcService.sessionError$),
         take(1),
         takeUntilDestroyed(this.destroyRef),
       )

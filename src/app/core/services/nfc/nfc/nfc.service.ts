@@ -17,6 +17,10 @@ export class NfcService {
     return this.capacitorNfcService.sessionCanceled$;
   }
 
+  public get sessionError$(): Observable<void> {
+    return this.capacitorNfcService.sessionError$;
+  }
+
   public async startScanSession(): Promise<void> {
     const isSupported = await this.isSupported();
     if (!isSupported) {

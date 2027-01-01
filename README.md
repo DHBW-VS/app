@@ -73,7 +73,7 @@ Sync, build and launch the iOS app:
 npx cap run ios
 ```
 
-For live reload, start the dev server with `npm start -- --host 0.0.0.0` and add `-l --port 8100` to the run command.
+For live reload, start the dev server with `npm start -- --host 0.0.0.0` and add `--url http://<your-ip>:8100` to the run command.
 
 This project uses [Ionic](https://ionicframework.com/) as app development platform and [Capacitor](https://capacitorjs.com/) as native runtime.
 
