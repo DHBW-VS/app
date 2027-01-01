@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { ApiPlansService, StorageService } from '@app/core';
-import { File } from '@awesome-cordova-plugins/file/ngx';
 import { Platform } from '@ionic/angular';
 import { createSpyObj } from '@tests/helpers';
 import { PlanService } from './plan.service';
@@ -15,7 +14,6 @@ describe('PlanService', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: ApiPlansService, useValue: {} },
-        { provide: File, useValue: {} },
         { provide: Platform, useValue: platformSpy },
         { provide: StorageService, useValue: {} },
       ],

@@ -27,6 +27,7 @@
 		"ActionSheetPlugin",
 		"AppPlugin",
 		"ClipboardPlugin",
+		"FilesystemPlugin",
 		"KeyboardPlugin",
 		"PreferencesPlugin",
 		"SharePlugin",
@@ -34,8 +35,6 @@
 		"StatusBarPlugin",
 		"FileOpenerPlugin",
 		"NfcPlugin",
-		"LiveUpdatePlugin",
-		"CDVPlugin",
-		"CordovaPlugin"
+		"LiveUpdatePlugin"
 	]
 }
