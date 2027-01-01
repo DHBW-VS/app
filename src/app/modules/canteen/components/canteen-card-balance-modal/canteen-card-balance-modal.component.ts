@@ -61,6 +61,16 @@ export class CanteenCardBalanceModalComponent {
       this.isScanSessionActive.set(false);
     }
     await this.showScanSessionAlert();
+    this.nfcService.sessionError$
+      .pipe(
+        takeUntil(this.cancel$),
+        takeUntil(this.nfcService.sessionCanceled$),
+        take(1),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => {
+        void this.stopScanSession();
+      });
     this.nfcService.scannedTag$
       .pipe(
         takeUntil(this.cancel$),

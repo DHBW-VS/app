@@ -1,3 +1,16 @@
+diff --git a/node_modules/cordova-plugin-advanced-http/src/ios/SDNetworkActivityIndicator/SDNetworkActivityIndicator.h b/node_modules/cordova-plugin-advanced-http/src/ios/SDNetworkActivityIndicator/SDNetworkActivityIndicator.h
+index 2c43aa6..9e2c98e 100644
+--- a/node_modules/cordova-plugin-advanced-http/src/ios/SDNetworkActivityIndicator/SDNetworkActivityIndicator.h
++++ b/node_modules/cordova-plugin-advanced-http/src/ios/SDNetworkActivityIndicator/SDNetworkActivityIndicator.h
+@@ -6,7 +6,7 @@
+  * file that was distributed with this source code.
+  */
+ 
+-#import <Foundation/Foundation.h>
++#import <UIKit/UIKit.h>
+ 
+ @interface SDNetworkActivityIndicator : NSObject
+ 
 diff --git a/node_modules/cordova-plugin-advanced-http/src/ios/SM_AFNetworking/SM_AFHTTPSessionManager.m b/node_modules/cordova-plugin-advanced-http/src/ios/SM_AFNetworking/SM_AFHTTPSessionManager.m
 index 01b72ca..4ab450c 100644
 --- a/node_modules/cordova-plugin-advanced-http/src/ios/SM_AFNetworking/SM_AFHTTPSessionManager.m
@@ -22,3 +35,16 @@ index 611c1f2..acb5f56 100644
  #import <arpa/inet.h>
  #import <ifaddrs.h>
  #import <netdb.h>
+diff --git a/node_modules/cordova-plugin-advanced-http/src/ios/SM_AFNetworking/SM_AFSecurityPolicy.m b/node_modules/cordova-plugin-advanced-http/src/ios/SM_AFNetworking/SM_AFSecurityPolicy.m
+index c15efb9..f636246 100644
+--- a/node_modules/cordova-plugin-advanced-http/src/ios/SM_AFNetworking/SM_AFSecurityPolicy.m
++++ b/node_modules/cordova-plugin-advanced-http/src/ios/SM_AFNetworking/SM_AFSecurityPolicy.m
+@@ -171,7 +171,7 @@ static NSArray * AFPublicKeyTrustChainForServerTrust(SecTrustRef serverTrust) {
+     static NSSet *_defaultPinnedCertificates = nil;
+     static dispatch_once_t onceToken;
+     dispatch_once(&onceToken, ^{
+-        NSBundle *bundle = [NSBundle bundleForClass:[self class]];
++        NSBundle *bundle = [NSBundle mainBundle];
+         _defaultPinnedCertificates = [self certificatesInBundle:bundle];
+     });
+ 

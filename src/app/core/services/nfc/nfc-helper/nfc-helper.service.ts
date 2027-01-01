@@ -5,19 +5,17 @@ import { NfcUtils } from '@capawesome-team/capacitor-nfc';
   providedIn: 'root',
 })
 export class NfcHelperService {
-  private readonly nfcUtilsInstance = new NfcUtils();
-
   constructor() {}
 
   public convertHexToBytes(hex: string): number[] {
-    return this.nfcUtilsInstance.convertHexToBytes({ hex }).bytes;
+    return NfcUtils.convertHexToBytes({ hex }).bytes;
   }
 
   public convertBytesToHex(bytes: number[]): string {
-    return this.nfcUtilsInstance.convertBytesToHex({ bytes }).hex;
+    return NfcUtils.convertBytesToHex({ bytes }).hex;
   }
 
   public convertHexToNumber(hex: string): number {
-    return this.nfcUtilsInstance.convertHexToNumber({ hex }).number;
+    return NfcUtils.convertHexToNumber({ hex }).number;
   }
 }

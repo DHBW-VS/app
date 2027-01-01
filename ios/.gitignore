@@ -10,3 +10,5 @@ capacitor-cordova-ios-plugins
 # App Store Connect API Key
 connect_key.json
 
+App/output
+App/CapApp-SPM/symlinks

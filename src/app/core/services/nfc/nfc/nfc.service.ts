@@ -17,9 +17,13 @@ export class NfcService {
     return this.capacitorNfcService.sessionCanceled$;
   }
 
+  public get sessionError$(): Observable<void> {
+    return this.capacitorNfcService.sessionError$;
+  }
+
   public async startScanSession(): Promise<void> {
-    const isSupported = await this.isSupported();
-    if (!isSupported) {
+    const isAvailable = await this.isAvailable();
+    if (!isAvailable) {
       throw this.createNotSupportedError();
     }
     const isEnabled = await this.isEnabled();
@@ -51,8 +55,8 @@ export class NfcService {
     await this.capacitorNfcService.close();
   }
 
-  public isSupported(): Promise<boolean> {
-    return this.capacitorNfcService.isSupported();
+  public isAvailable(): Promise<boolean> {
+    return this.capacitorNfcService.isAvailable();
   }
 
   public isEnabled(): Promise<boolean> {

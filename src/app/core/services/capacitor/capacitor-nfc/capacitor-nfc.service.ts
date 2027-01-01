@@ -16,6 +16,7 @@ import { Observable, Subject } from 'rxjs';
 export class CapacitorNfcService {
   private readonly scannedTagSubject = new Subject<NfcTag>();
   private readonly sessionCanceledSubject = new Subject<void>();
+  private readonly sessionErrorSubject = new Subject<void>();
 
   constructor(private readonly ngZone: NgZone) {
     void Nfc.removeAllListeners().then(() => {
@@ -29,6 +30,11 @@ export class CapacitorNfcService {
           this.sessionCanceledSubject.next();
         });
       });
+      void Nfc.addListener('scanSessionError', () => {
+        this.ngZone.run(() => {
+          this.sessionErrorSubject.next();
+        });
+      });
     });
   }
 
@@ -38,6 +44,10 @@ export class CapacitorNfcService {
 
   public get sessionCanceled$(): Observable<void> {
     return this.sessionCanceledSubject.asObservable();
+  }
+
+  public get sessionError$(): Observable<void> {
+    return this.sessionErrorSubject.asObservable();
   }
 
   public async startScanSession(): Promise<void> {
@@ -68,9 +78,9 @@ export class CapacitorNfcService {
     }
   }
 
-  public async isSupported(): Promise<boolean> {
-    const { isSupported } = await Nfc.isSupported();
-    return isSupported;
+  public async isAvailable(): Promise<boolean> {
+    const { nfc } = await Nfc.isAvailable();
+    return nfc;
   }
 
   public async isEnabled(): Promise<boolean> {
