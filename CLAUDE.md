@@ -17,7 +17,7 @@ Official app for DHBW Villingen-Schwenningen (Android/iOS). Angular 22 + Ionic 8
 - Native: `npx cap run android` (runs sync first; same for `ios`). Live reload: `npm start -- --host 0.0.0.0`, then `npx cap run android --url http://<your-ip>:8100`
 - `npm run release` — `commit-and-tag-version`; a postbump hook syncs native version numbers via `@capawesome/capver`
 
-`npm install` needs access to the private registry for `@capawesome-team/*` (see `.npmrc`). Locally a global npm login to that registry is enough. CI sets `CAPAWESOME_NPM_REGISTRY_TOKEN`. It runs `patch-package` (patches in `patches/`). All dependency versions are pinned exactly (`save-exact=true`).
+`npm install` needs access to the private registry for `@capawesome-team/*` (see `.npmrc`). Locally a global npm login to that registry is enough. CI sets `CAPAWESOME_NPM_REGISTRY_TOKEN`. It runs `patch-package` (patches in `patches/`). npm 12 skips install scripts, so with npm 12 run `npx patch-package` by hand after every `npm install` or `npm ci`. Without it the build fails with type errors in `@ionic/core`. All dependency versions are pinned exactly (`save-exact=true`).
 
 ## Architecture
 
