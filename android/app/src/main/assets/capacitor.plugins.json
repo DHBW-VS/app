@@ -12,6 +12,10 @@
 		"classpath": "com.capacitorjs.plugins.clipboard.ClipboardPlugin"
 	},
 	{
+		"pkg": "@capacitor/filesystem",
+		"classpath": "com.capacitorjs.plugins.filesystem.FilesystemPlugin"
+	},
+	{
 		"pkg": "@capacitor/keyboard",
 		"classpath": "com.capacitorjs.plugins.keyboard.KeyboardPlugin"
 	},
@@ -42,9 +46,5 @@
 	{
 		"pkg": "@capawesome/capacitor-live-update",
 		"classpath": "io.capawesome.capacitorjs.plugins.liveupdate.LiveUpdatePlugin"
-	},
-	{
-		"pkg": "@capacitor/android",
-		"classpath": "com.getcapacitor.cordova.CordovaPlugin"
 	}
 ]
